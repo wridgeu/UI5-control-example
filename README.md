@@ -11,7 +11,9 @@ This is some playground repository for the corresponding [Wiki](https://github.c
 
 ## Getting Started
 
-You can just clone this repository, run npm install and use the [UI5 tooling](https://github.com/SAP/ui5-tooling) to locally serve the application in order to debug/learn from it. 
+Prerequisites: Node.js 24 or newer and npm (the lockfile is maintained with npm 12).
+
+You can just clone this repository, run `npm ci` and use the [UI5 tooling](https://github.com/SAP/ui5-tooling) to locally serve the application in order to debug/learn from it. 
 
 * __Note:__ it already uses the livereload-middleware for the [UI5 tooling](https://github.com/SAP/ui5-tooling), so changes while serving trigger an immediate update in the browser.
 
@@ -27,10 +29,10 @@ You can just clone this repository, run npm install and use the [UI5 tooling](ht
     $> cd <repository>
     ```
 
-3. Install all dependencies
+3. Install all dependencies (exactly as pinned in `package-lock.json`)
 
     ```sh
-    $> npm install
+    $> npm ci
     ```
 
 4. Start the application
