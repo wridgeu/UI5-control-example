@@ -26,21 +26,28 @@ sap.ui.define([
 
 			init() {
 				// The aggregation could also be created within the XML, declaratively.
-				this.setAggregation('text', new Text());
+				this.setAggregation('text', new Text({ text: this._format(this.getValue()) }));
 				// alternatively you can create & bind an internal default model here
 				// and manage it from the outside → `customControl.getModel().setData({<somedata>})`
 			},
 
-			onBeforeRendering() {
-				// If you can prevent setting the aggreagtion in a Render hook, you should. Otherwhise (in case it does not need to re-execute), make sure it runs only once.
-				// this.setAggregation("text", this._textControl.setText(JSON.stringify(this.getValue()) || 'nothing to display - initial'))
+			// Sync the inner Text here (called by the binding on every model change) instead of in the renderer:
+			// renderers must not change controls. Suppressing invalidation is fine, the Text re-renders itself.
+			setValue(oValue) {
+				this.setProperty("value", oValue, true);
+				this.getAggregation("text").setText(this._format(oValue));
+				return this;
+			},
+
+			_format(oValue) {
+				return JSON.stringify(oValue) || 'nothing to display - initial';
 			},
 
 			renderer: {
 				apiVersion: 2,
 				render(rm, control) {
 					rm.openStart("div", control).openEnd();
-					rm.renderControl(control.getAggregation("text").setText(JSON.stringify(control.getValue()) || 'nothing to display - initial'));
+					rm.renderControl(control.getAggregation("text"));
 					rm.close("div");
 				}
 			}
