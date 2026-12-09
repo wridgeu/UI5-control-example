@@ -13,6 +13,7 @@ sap.ui.define([
 		return UIComponent.extend("com.mrb.customcontrol.Component", {
 
 			metadata: {
+				interfaces: ["sap.ui.core.IAsyncContentCreation"],
 				manifest: "json"
 			},
 

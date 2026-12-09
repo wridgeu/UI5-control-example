@@ -1,5 +1,5 @@
 {
-	"_version": "1.12.0",
+	"_version": "2.0.0",
 	"sap.app": {
 		"id": "com.mrb.customcontrol",
 		"type": "application",
@@ -16,18 +16,16 @@
 			"desktop": true,
 			"tablet": true,
 			"phone": true
-		},
-		"supportedThemes": ["sap_horizon"]
+		}
 	},
 	"sap.ui5": {
 		"rootView": {
 			"viewName": "com.mrb.customcontrol.view.Main",
 			"type": "XML",
-			"async": true,
 			"id": "app"
 		},
 		"dependencies": {
-			"minUI5Version": "1.129.0",
+			"minUI5Version": "1.136.0",
 			"libs": {
 				"sap.ui.core": {},
 				"sap.m": {},
@@ -44,7 +42,8 @@
 				"settings": {
 					"bundleName": "com.mrb.customcontrol.i18n.i18n",
 					"supportedLocales": ["en"],
-					"fallbackLocale": "en"
+					"fallbackLocale": "en",
+					"async": true
 				}
 			}
 		},
@@ -59,10 +58,10 @@
 			"config": {
 				"routerClass": "sap.m.routing.Router",
 				"viewType": "XML",
-				"viewPath": "com.mrb.customcontrol.view",
+				"path": "com.mrb.customcontrol.view",
 				"controlId": "app",
 				"controlAggregation": "pages",
-				"async": true
+				"type": "View"
 			},
 			"routes": [
 				{
@@ -74,8 +73,8 @@
 			"targets": {
 				"TargetMain": {
 					"viewType": "XML",
-					"viewLevel": 1,
-					"viewName": "Main"
+					"level": 1,
+					"name": "Main"
 				}
 			}
 		}

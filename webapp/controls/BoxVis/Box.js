@@ -44,31 +44,12 @@ sap.ui.define(
 				},
 			},
 
-			init() {
-				this._resourceBundle = null;
-			},
-
 			/**
 			 * Click-Event forwarding
 			 * @param {sap.ui.base.Event} event
 			 */
 			onclick(event) {
 				this.fireBoxPressed(event);
-			},
-
-			/**
-			 * Adds the i18n model of the surrounding application to the internals
-			 * of the Control. Depending on the scenario a direct property binding (`{18n>...}`) 
-			 * can also be used. Make sure that the custom control and all it's children know their parent (up the tree).
-			 * By doing this, you ensure that each control in the end resolves bindings against the i18n model of the 
-			 * applications itself during rendering.
-			 * Tech: resolves upwards i.e.: cc → .. → view → component
-			 */
-			onBeforeRendering() {
-				if (!this._resourceBundle) {
-					/** @type {sap.base.i18n.ResourceBundle} */
-					this._resourceBundle = this.getModel("i18n").getResourceBundle();
-				}
 			},
 
 			_buildLayout() {
@@ -79,7 +60,9 @@ sap.ui.define(
 					renderType: "Bare",
 					items: [
 						new Text({
-							text: this._resourceBundle.getText("box.demoText"),
+							// bound to the app's i18n model, which propagates down the tree (cc → .. → view → component);
+							// works because _layout is an aggregation of this control
+							text: "{i18n>box.demoText}",
 						}).addStyleClass("smallText sapUiTinyMargin"),
 						new Text({
 							text: `${this.getBoxid()}`,
