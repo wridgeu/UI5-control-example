@@ -3,7 +3,7 @@
 	"version": "2.2.0",
 	"repository": {
 		"type": "git",
-		"directory": "https://github.com/wridgeu/UI5-control-example"
+		"url": "git+https://github.com/wridgeu/ui5-control-example.git"
 	},
 	"engines": {
 		"node": ">=24"
