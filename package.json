@@ -6,7 +6,7 @@
 		"directory": "https://github.com/wridgeu/UI5-control-example"
 	},
 	"engines": {
-		"node": "22.x"
+		"node": ">=24"
 	},
 	"scripts": {
 		"start": "ui5 serve -o index.html",
