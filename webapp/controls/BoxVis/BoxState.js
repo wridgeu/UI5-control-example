@@ -7,7 +7,7 @@
  * @property {string} DEFAULT
  */
 
-sap.ui.define([], () => {
+sap.ui.define(["sap/ui/base/DataType"], (DataType) => {
 	"use strict";
 
 	/**
@@ -15,7 +15,7 @@ sap.ui.define([], () => {
 	 * @public
 	 * @enum {string}
 	 */
-	return Object.freeze({
+	const BoxState = Object.freeze({
 		/**
 		 * @public
 		 */
@@ -29,4 +29,10 @@ sap.ui.define([], () => {
 		 */
 		DEFAULT: "D",
 	});
+
+	// registered so it can be used as a property type (mandatory in UI5 2.x).
+	// Bound values must be the enum values ("A"); XML literals use the keys ("ACTIVE").
+	DataType.registerEnum("com.mrb.customcontrol.controls.BoxVis.BoxState", BoxState);
+
+	return BoxState;
 });

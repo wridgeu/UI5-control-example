@@ -30,8 +30,8 @@ sap.ui.define([
 					}
 				},
 				events: {
-					onSelect: {
-						allowPreventDefault: true,
+					select: {
+						enablePreventDefault: true,
 						parameters: {
 							"parameterOne": { type: "string" }
 						}
@@ -45,12 +45,11 @@ sap.ui.define([
 				this.addStyleClass("extendedInput"); // see css/style.css
 				//tell attach us to the event and call our method
 				this.attachValueHelpRequest(this.onValueHelpRequest);
-				//no need for onChange to be attached here, idk why~
-				this.attachChange(this.onChange);
+				this.attachChange(this._onChange);
 				this.setButton(new Button({
 					text: "This is an aggregation",
-					press: (evt) => {
-						this.firePress(evt);
+					press: () => {
+						this.firePress();
 						MessageToast.show("fired Press event, check console");
 					}
 				}));
@@ -58,12 +57,13 @@ sap.ui.define([
 
 			onValueHelpRequest() {
 				MessageToast.show("onValueHelpRequest has been fired");
-				this.fireEvent("onSelect", {
+				this.fireSelect({
 					parameterOne: "someText"
 				});
 			},
-			//onChange is being inherited from sap.m.InputBase
-			onChange() {
+			// must not be named "onChange": that would override sap.m.InputBase#onChange,
+			// which updates the value and fires the "change" event
+			_onChange() {
 				MessageToast.show("onChange has been fired in extended control");
 			},
 

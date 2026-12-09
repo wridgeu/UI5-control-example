@@ -8,7 +8,7 @@ sap.ui.define([
     return SuperControl.extend("com.mrb.customcontrol.controls.CustomSplitter", {
         metadata: {
             properties: {
-                quickCollapseIndex: { type: "string", defaultValue: "" }
+                quickCollapseIndex: { type: "int", defaultValue: -1 } // -1: no quick collapse
             }
         },
 
@@ -23,7 +23,7 @@ sap.ui.define([
 	    ondblclick: function(e) {
 	        if (e.target.id === this.getId()) {
 	            const allContentAreas = this.getContentAreas()
-		        if (this.getQuickCollapseIndex()) {
+		        if (this.getQuickCollapseIndex() >= 0) {
 		            const contentAreaToCollapse = allContentAreas[this.getQuickCollapseIndex()]
 		            contentAreaToCollapse.getLayoutData().setSize("0px")
 		        }

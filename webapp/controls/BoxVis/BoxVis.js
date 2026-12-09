@@ -13,7 +13,7 @@ sap.ui.define(
 			metadata: {
 				properties: {
 					orientation: {
-						type: "string",
+						type: "com.mrb.customcontrol.controls.BoxVis.BoxOrientation",
 						defaultValue: BoxOrientation.RIGHT
 					},
 					width: {
@@ -53,13 +53,13 @@ sap.ui.define(
 					// Optional: extend this section and add 
 					// controls to display parent information 
 					// like orientation or outer id
-					RM.openStart("div", `${BoxVis}-OuterFrame`)
+					RM.openStart("div", BoxVis) // root must carry the control itself (id + data-sap-ui)
 						.style("height", BoxVis.getHeight())
 						.style("width", BoxVis.getWidth())
 						.openEnd();
 					// alternative to this InnerFrame: 
 					// render UI5 native Flex Control
-					RM.openStart("div", `${BoxVis}-InnerFrame`)
+					RM.openStart("div", BoxVis.getId() + "-InnerFrame")
 						.style("height", "100%")
 						.style("width", "100%")
 						.style("display", "flex")

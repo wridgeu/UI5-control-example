@@ -17,7 +17,7 @@
                                     <Title class="title" titleStyle="H1" text="Extended Control" />
                                 </FlexBox>
                                 <FlexBox alignItems="Center" alignContent="Center" justifyContent="Center" backgroundDesign="Transparent" direction="Column">
-                                    <cc:ExtendedInput showValueHelp="true" value="test" onSelect="onSelectEventFired" press="onAggregationPressed" />
+                                    <cc:ExtendedInput showValueHelp="true" value="test" select="onSelectEventFired" press="onAggregationPressed" />
                                 </FlexBox>
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>

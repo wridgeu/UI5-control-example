@@ -26,7 +26,7 @@ sap.ui.define(
 						defaultValue: -1
 					},
 					state: {
-						type: "string",
+						type: "com.mrb.customcontrol.controls.BoxVis.BoxState",
 						defaultValue: BoxState.DEFAULT,
 					},
 				},
@@ -49,11 +49,16 @@ sap.ui.define(
 			 * @param {sap.ui.base.Event} event
 			 */
 			onclick(event) {
-				this.fireBoxPressed(event);
+				this.fireBoxPressed(); // the "id" parameter (source control id) is added by UI5
 			},
 
-			_buildLayout() {
+			/**
+			 * Builds the internal layout once. The renderer only renders it, so re-rendering
+			 * neither creates new controls nor leaks the previous layout.
+			 */
+			init() {
 				const layout = [];
+				this._boxidText = new Text().addStyleClass("smallText sapUiTinyMargin");
 				const itemsBottom = new HBox({
 					width: "100%",
 					justifyContent: "SpaceBetween",
@@ -64,9 +69,7 @@ sap.ui.define(
 							// works because _layout is an aggregation of this control
 							text: "{i18n>box.demoText}",
 						}).addStyleClass("smallText sapUiTinyMargin"),
-						new Text({
-							text: `${this.getBoxid()}`,
-						}).addStyleClass("smallText sapUiTinyMargin"),
+						this._boxidText,
 					],
 				});
 
@@ -89,7 +92,12 @@ sap.ui.define(
 				}).addStyleClass("boxLayout");
 
 				this.setAggregation("_layout", layoutContainer);
-				return this.getAggregation("_layout");
+			},
+
+			setBoxid(sBoxid) {
+				this.setProperty("boxid", sBoxid, true); // the inner Text re-renders itself
+				this._boxidText.setText(sBoxid);
+				return this;
 			},
 
 			/**
@@ -106,30 +114,14 @@ sap.ui.define(
 					RM.style("width", "100%");
 					RM.style("flex", "1 1 49%");
 
-					// Set style based on state
-					switch (Box.getState()) {
-						case BoxState.ACTIVE:
-							RM.class("greenContainer");
-							break;
-						case BoxState.INACTIVE:
-							RM.class("grayContainer");
-							break;
-						case BoxState.DEFAULT:
-							RM.class("grayContainer");
-							break;
-						default:
-							throw new Error("Inconsistent Box state given!");
-					}
+					// state is typed as the BoxState enum, so UI5 rejects invalid values on set
+					RM.class(Box.getState() === BoxState.ACTIVE ? "greenContainer" : "grayContainer");
 					RM.openEnd();
-					// Retrieve the layout within the renderer to receive binding information
-					// completely internally managed aggregations (without binding information)
-					// could be handled within the init, depending on the use-case however,
-					// we make use of our private aggregation to manage the layout.
-					// Always think about against which use-case you develop: 
-					// Binding? Internally Managed? Managed by user interaction with default state? Event handling?
-					// Also check out: https://sdk.openui5.org/topic/c1512f6ce1454ff1913e3857bad56392 regarding different 
+					// The layout is built once in init; properties reach it via setters (boxid)
+					// or model propagation (i18n). Renderers must not create or change controls.
+					// See https://sdk.openui5.org/topic/c1512f6ce1454ff1913e3857bad56392 regarding different
 					// property synchronization mechanisms.
-					RM.renderControl(Box._buildLayout());
+					RM.renderControl(Box.getAggregation("_layout"));
 
 					RM.close("div");
 				},

@@ -60,9 +60,8 @@ sap.ui.define([
                 return this;
             },
 
-            handlePress(oEvt) {
-                this.fireEvent("compositeControlEvent", oEvt);
-                // or this.fireCompositeControlEvent(oEvt)
+            handlePress() {
+                this.fireCompositeControlEvent();
             },
 
             renderer: {
