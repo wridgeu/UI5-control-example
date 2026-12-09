@@ -1,6 +1,7 @@
 sap.ui.define([
     "sap/ui/layout/Splitter"
 ],(SuperControl) => {
+    "use strict";
 
     // control based on: https://community.sap.com/t5/technology-blogs-by-sap/implementing-a-quick-collapse-for-the-ui5-splitter-control/bc-p/13927421
     // added to check out the `onAfterRendering` behaviour mentioned here: https://community.sap.com/t5/technology-blogs-by-sap/implementing-a-quick-collapse-for-the-ui5-splitter-control/bc-p/13923349/highlight/true#M176657
@@ -11,7 +12,7 @@ sap.ui.define([
             }
         },
 
-        renderer: {},
+        renderer: { apiVersion: 2 }, // inherits SplitterRenderer
 
         // seems not to be required, create breakpoint in sap.ui.layout.Splitter.js and find out!
         // onAfterRendering: function() {

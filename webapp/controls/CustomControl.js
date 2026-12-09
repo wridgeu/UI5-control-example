@@ -1,11 +1,13 @@
 sap.ui.define([
-    "sap/ui/core/Control"
+    "sap/ui/core/Control",
+    "sap/m/Label"
 ],
     /**
      * @param {sap.ui.core.Control} Control 
+     * @param {sap.m.Label} Label
      * @returns {com.mrb.customcontrol.controls.CustomControl}
      */
-    (Control) => {
+    (Control, Label) => {
         "use strict";
 
         return Control.extend("com.mrb.customcontrol.controls.CustomControl", {
@@ -24,7 +26,7 @@ sap.ui.define([
 
             init() {
                 Control.prototype.init.call(this);
-                this.setAggregation("_label", new sap.m.Label({
+                this.setAggregation("_label", new Label({
                     text: this.getValue()
                 }));
             },

@@ -4,7 +4,7 @@ This is some playground repository for the corresponding [Wiki](https://github.c
 
 * Extending standard controls
 * Creating custom controls
-* Creating XMLComposite controls
+* Creating composite controls (formerly XMLComposite)
 
 > [!NOTE]
 > This repository has become quite old and mostly serves as small playground, nothing more. For a great start into creating custom controls, have a look at the official [UI5 Docs](https://ui5.sap.com/#/topic/8dcab0011d274051808f959800cabf9f)!

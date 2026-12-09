@@ -5,14 +5,14 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:cc="com.mrb.customcontrol.controls"
     xmlns:ccBoxVis="com.mrb.customcontrol.controls.BoxVis"
-    xmlns:xmlComposite="com.mrb.customcontrol.controls.compositeControl">
+    xmlns:composite="com.mrb.customcontrol.controls.compositeControl">
     <App id="idAppControl">
         <pages>
             <Page titleAlignment="Center" title="{i18n>title}">
                 <content>
                     <l:BlockLayout>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeE">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeE">
                                 <FlexBox alignItems="Start" backgroundDesign="Transparent" direction="Column">
                                     <Title class="title" titleStyle="H1" text="Extended Control" />
                                 </FlexBox>
@@ -22,7 +22,7 @@
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet7" backgroundColorShade="ShadeF">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet7" backgroundColorShade="ShadeF">
                                 <FlexBox alignItems="Start" backgroundDesign="Transparent" direction="Column">
                                     <Title class="title" titleStyle="H1" text="Basic Custom Control" />
                                 </FlexBox>
@@ -32,18 +32,18 @@
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
                                 <FlexBox alignItems="Start" backgroundDesign="Transparent" direction="Column">
-                                    <Title class="title" titleStyle="H1" text="XMLComposite Control" />
-                                    <Title class="title" titleStyle="H4" text="(deprecated → bad performance)" />
+                                    <Title class="title" titleStyle="H1" text="Composite Control" />
+                                    <Title class="title" titleStyle="H4" text="(standard composite, replaces the deprecated XMLComposite)" />
                                 </FlexBox>
                                 <FlexBox alignItems="Center" alignContent="Center" justifyContent="Center" backgroundDesign="Transparent" direction="Column">
-                                    <xmlComposite:compositeControl label="LabelText" value="someValue" compositeControlEvent="onPress" />
+                                    <composite:CompositeControl label="LabelText" value="someValue" compositeControlEvent="onPress" />
                                 </FlexBox>
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
                                 <FlexBox alignItems="Start" backgroundDesign="Transparent" direction="Column">
                                     <Title class="title" titleStyle="H1" text="Rerender CC on model changes (reactive)" />
                                 </FlexBox>
@@ -51,7 +51,7 @@
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeF">
                                 <FlexBox alignItems="Start" backgroundDesign="Transparent" direction="Column">
                                     <Title class="title" titleStyle="H1" text="Custom Box Vis" />
                                 </FlexBox>
@@ -74,7 +74,7 @@
                             </l:BlockLayoutCell>
                         </l:BlockLayoutRow>
                         <l:BlockLayoutRow>
-                            <l:BlockLayoutCell class="headerBar" width="100%" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeE">
+                            <l:BlockLayoutCell class="headerBar" backgroundColorSet="ColorSet5" backgroundColorShade="ShadeE">
                                 <cc:CustomSplitter quickCollapseIndex="1">
                                     <HBox>
                                         <Title text="My first content area" />

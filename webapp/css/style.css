@@ -3,3 +3,14 @@
     color: white !important;
     text-shadow: none !important;
 }
+
+/* ExtendedInput renders its button inside the Input root, which has a fixed height */
+.extendedInput.sapMInputBase {
+    height: auto;
+}
+.extendedInput > .sapMInputBaseContentWrapper {
+    height: var(--sapElement_Height);
+}
+.sapUiSizeCompact .extendedInput > .sapMInputBaseContentWrapper {
+    height: var(--sapElement_Compact_Height);
+}

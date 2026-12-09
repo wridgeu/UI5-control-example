@@ -42,6 +42,7 @@ sap.ui.define([
 
 			init() {
 				Input.prototype.init.call(this);
+				this.addStyleClass("extendedInput"); // see css/style.css
 				//tell attach us to the event and call our method
 				this.attachValueHelpRequest(this.onValueHelpRequest);
 				//no need for onChange to be attached here, idk why~
@@ -66,14 +67,18 @@ sap.ui.define([
 				MessageToast.show("onChange has been fired in extended control");
 			},
 
-			/**
-			 * 
-			 * @param {sap.ui.core.RenderManager} RM 
-			 * @param {com.mrb.customcontrol.controls.ExtendedInput} ExtendedInput 
-			 */
-			renderer(RM, ExtendedInput) {
-				InputRenderer.render(RM, ExtendedInput); // use standard renderer
-				RM.renderControl(ExtendedInput.getButton()); // renderer custom button aggregation
+			// extends the standard InputRenderer; the button goes into its writeDecorations hook
+			// because apiVersion 2 requires a single root element per control
+			renderer: {
+				apiVersion: 2,
+				/**
+				 * @param {sap.ui.core.RenderManager} RM
+				 * @param {com.mrb.customcontrol.controls.ExtendedInput} ExtendedInput
+				 */
+				writeDecorations(RM, ExtendedInput) {
+					InputRenderer.writeDecorations.apply(this, arguments);
+					RM.renderControl(ExtendedInput.getButton()); // render custom button aggregation
+				}
 			}
 		});
 	});
